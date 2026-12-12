@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0e1230">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Poster Astro">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<title>Poster astrofoto</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;800&family=Libre+Bodoni:wght@700&family=Playfair+Display:wght@700;900&family=Space+Grotesk:wght@400;700&family=Cormorant+Garamond:wght@500;700&family=Montserrat:wght@400;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f6f8;--fg:#1a1a1f;--card:#fff;--bd:#d8d8e0;--ac:#2d5bd0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17171b;--fg:#ececf1;--card:#222228;--bd:#3a3a44;--ac:#7ea2ff}}
+:root[data-theme="dark"]{--bg:#17171b;--fg:#ececf1;--card:#222228;--bd:#3a3a44;--ac:#7ea2ff}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.4 Archivo,system-ui,sans-serif}
+.wrap{max-width:560px;margin:0 auto;padding:16px}
+h2{font-size:18px;margin:0 0 12px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+label{display:block;font-size:12px;opacity:.75}
+input[type=text],select{width:100%;padding:8px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--fg);font:inherit;margin-top:2px}
+input[type=range]{width:100%}
+.full{grid-column:1/-1}
+.file{display:block;padding:14px;border:2px dashed var(--ac);border-radius:10px;text-align:center;color:var(--ac);font-weight:800;cursor:pointer}
+.file input{display:none}
+.hint{font-size:12px;opacity:.75;margin:8px 0 0}
+.stage{background:#888;padding:12px;border-radius:12px}
+.poster{container-type:inline-size;width:100%;aspect-ratio:1/1.414;background:var(--pb,#f2f1f7);color:var(--pf,#1b1b22);position:relative;font-family:var(--fb,Archivo,sans-serif);display:flex;flex-direction:column;padding:7cqw;gap:3cqw;box-shadow:0 4px 20px #0005;print-color-adjust:exact;-webkit-print-color-adjust:exact;overflow:hidden}
+.btn{width:100%;padding:9px;margin-top:2px;border:1px solid var(--ac);border-radius:8px;background:none;color:var(--ac);font:inherit;font-weight:800}
+.pw{flex:none;display:flex;justify-content:center}
+.pimg{overflow:hidden;background:#0b0d1a;position:relative;width:100%;aspect-ratio:var(--r,1.5)}
+.pw.fill{flex:1;min-height:0}
+.pw.fill .pimg{width:100%!important;height:100%;aspect-ratio:auto}
+.pimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.meta{display:contents}.poster{justify-content:space-between}
+.l{text-transform:uppercase;letter-spacing:.1em;font-size:.85em;opacity:.6}
+.deco .cols>div{border-top:.15cqw solid currentColor;padding-top:1.4cqw}
+.deco::after{content:"";position:absolute;inset:3cqw;border:.15cqw solid currentColor;opacity:.55;pointer-events:none}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:3cqw}
+.title{font-weight:800;font-size:calc(9cqw*var(--s,1)*var(--t,1));font-family:var(--ft,Archivo,sans-serif);line-height:.95;letter-spacing:-.02em;margin:0;white-space:pre-line}
+.code{text-align:right;font-family:'Libre Bodoni',serif;font-weight:700;font-size:calc(4cqw*var(--s,1)*var(--t,1));line-height:1}
+.code small{display:block;font-size:1.5cqw;font-weight:400;font-family:inherit;margin-top:.8cqw;opacity:.7}
+.bar{display:flex;height:2cqw;width:100%}.bar i{flex:1}
+.cols{display:grid;grid-template-columns:1fr 1fr 1fr;gap:3cqw;font-size:calc(1.5cqw*var(--s,1)*var(--u,1));line-height:1.45;opacity:.85}
+.poster.top .head{order:1}.poster.top .bar2{order:2;align-self:flex-end}.poster.top .pw{order:3}
+.poster.top .head{flex-direction:row-reverse;text-align:right}
+.poster.top .code{text-align:left}
+.poster.top .cols{order:4}
+.poster.top .bar{display:none}
+.poster.top .bar2{display:flex}
+.bar2{display:none;height:2cqw;width:35%}.bar2 i{flex:1}
+@page{margin:0}
+@media print{
+ body{background:#fff}.wrap{max-width:none;padding:0;margin:0}
+ .ctl{display:none!important}.stage{padding:0;background:none;border-radius:0}
+ .poster{width:100vw;height:100vh;aspect-ratio:auto;box-shadow:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="ctl">
+  <h2>Poster astrofoto</h2>
+  <div class="card">
+   <label class="file">Scegli la foto<input type="file" id="file" accept="image/*"></label>
+   <div class="grid" style="margin-top:10px">
+    <label>Zoom<input type="range" id="zoom" min="1" max="3" step="0.01" value="1"></label>
+    <label>Layout<select id="layout"><option value="">Foto sopra</option><option value="top">Titolo sopra</option></select></label>
+    <label>Sposta ←→<input type="range" id="px" min="0" max="100" value="50"></label>
+    <label>Sposta ↑↓<input type="range" id="py" min="0" max="100" value="50"></label>
+    <label>Foto<select id="fit"><option value="">Intera</option><option value="fill">Ritaglia (zoom)</option></select></label>
+    <label>Formato di stampa<select id="size"><option value="A4|1.414">A4</option><option value="A3|1.414" selected>A3</option><option value="500mm 700mm|1.4">50×70 cm</option><option value="A2|1.414">A2</option></select></label>
+   </div>
+  </div>
+  <div class="card"><div class="grid">
+   <label>Font titolo<select id="ft"><option value="Archivo,sans-serif">Archivo</option><option value="'Playfair Display',serif">Playfair</option><option value="'Libre Bodoni',serif">Bodoni</option><option value="'Cormorant Garamond',serif">Cormorant</option><option value="'Space Grotesk',sans-serif">Space Grotesk</option><option value="Montserrat,sans-serif">Montserrat</option></select></label>
+   <label>Font testi<select id="fb"><option value="Archivo,sans-serif">Archivo</option><option value="'Space Grotesk',sans-serif">Space Grotesk</option><option value="Montserrat,sans-serif">Montserrat</option><option value="'Cormorant Garamond',serif">Cormorant</option><option value="'Playfair Display',serif">Playfair</option></select></label>
+   <label>Dimensione titolo<input type="range" id="tz" min="60" max="150" value="100"></label>
+   <label>Dimensione testi<input type="range" id="uz" min="70" max="160" value="100"></label>
+   <label>Carta<select id="paper"><option value="#f2f1f7|#1b1b22">Bianco</option><option value="#f3ecdd|#2a2118">Crema</option><option value="#0e1020|#e8eaf5">Notte</option><option value="#ffffff|#000000">Bianco puro</option></select></label>
+   <label>Decorazioni<select id="deco"><option value="1">Cornice e linee</option><option value="">Nessuna</option></select></label>
+  </div></div>
+  <div class="card"><label>Colori della riga (a scalini netti)</label><div id="cols" style="display:flex;gap:8px;margin:8px 0;flex-wrap:wrap"></div><div class="grid"><label>Numero di tinte<select id="nc"><option>2</option><option selected>3</option><option>4</option><option>5</option></select></label><label>Dalla foto<button type="button" id="auto" class="btn">Estrai colori</button></label></div></div>
+  <div class="card"><div class="grid">
+   <label class="full">Titolo<input type="text" data-f="title" value="Pleiades Cluster"></label>
+   <label>Codice<input type="text" data-f="code" value="M45"></label>
+   <label>Autore<input type="text" data-f="author" value="Tommaso Galli"></label>
+   <label>RA<input type="text" data-f="ra" value="3h 47m"></label>
+   <label>DEC<input type="text" data-f="dec" value="+24° 7'"></label>
+   <label>Tipo oggetto<input type="text" data-f="type" value="Open cluster"></label>
+   <label>Costellazione<input type="text" data-f="con" value="Taurus"></label>
+   <label>Distanza<input type="text" data-f="dist" value="~ 443 ly"></label>
+   <label>Magnitudine<input type="text" data-f="mag" value="1,6"></label>
+   <label>Telescopio<input type="text" data-f="tel" value="SW 130/650 PDS"></label>
+   <label>Montatura<input type="text" data-f="mount" value="SW HEQ5 Pro"></label>
+   <label class="full">Camera<input type="text" data-f="cam" value="Canon Eos 450D"></label>
+   <label>Esposizione<input type="text" data-f="exp" value="34x300&quot; (2,8h) RGB"></label>
+   <label>Data<input type="text" data-f="date" value="02-11-2024"></label>
+   <label class="full">Luogo<input type="text" data-f="loc" value="Cetona (SI)"></label>
+  </div>
+  <p class="hint">I campi lasciati vuoti spariscono dal poster. Il PDF scaricabile mantiene la foto alla risoluzione originale.</p></div>
+ </div>
+ <div class="ctl card"><button type="button" class="btn" id="dl" style="font-size:16px;padding:12px">Scarica PDF per la stampa</button><p class="hint" id="dlst">Foto alla risoluzione originale, testi a 300 dpi. Poi tocca “Salva / Condividi” per salvarlo in File o stamparlo.</p></div>
+ <div class="stage">
+  <div class="poster" id="poster">
+   <div class="pw" id="pw"><div class="pimg"><img id="img" alt=""></div></div>
+   <div class="meta">
+    <div class="head"><h1 class="title" id="t-title"></h1><div class="code"><span id="t-code"></span><small id="t-author"></small></div></div>
+    <div class="bar" id="bar"></div><div class="bar2" id="bar2"></div>
+    <div class="cols"><div id="c1"></div><div id="c2"></div><div id="c3"></div></div>
+   </div>
+  </div>
+ </div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const F={};document.querySelectorAll('[data-f]').forEach(e=>F[e.dataset.f]=e);
+const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const lines=a=>a.filter(x=>x[1].trim()).map(x=>(x[0]?'<span class="l">'+esc(x[0])+'</span> ':'')+esc(x[1])).join('<br>');
+let colors=['#1b2a4a','#3b64b5','#9db8e8'];
+const hex=a=>'#'+a.map(v=>v.toString(16).padStart(2,'0')).join('');
+const seg=()=>colors.map(c=>'<i style="background:'+c+'"></i>').join('');
+function bars(){$('bar').innerHTML=$('bar2').innerHTML=seg();
+ $('cols').innerHTML=colors.map((c,i)=>'<input type="color" data-i="'+i+'" value="'+c+'" style="width:52px;height:42px;border:0;padding:0;background:none">').join('');
+ document.querySelectorAll('#cols input').forEach(e=>e.oninput=()=>{colors[e.dataset.i]=e.value;$('bar').innerHTML=$('bar2').innerHTML=seg()})}
+function pal(){try{const im=$('img'),c=document.createElement('canvas');c.width=c.height=40;const x=c.getContext('2d');x.drawImage(im,0,0,40,40);const d=x.getImageData(0,0,40,40).data,p=[];for(let i=0;i<d.length;i+=4)p.push([d[i],d[i+1],d[i+2],.3*d[i]+.59*d[i+1]+.11*d[i+2]]);p.sort((a,b)=>a[3]-b[3]);const n=+$('nc').value,L=p.length/n;colors=[...Array(n).keys()].map(k=>{const s=p.slice(Math.floor(k*L),Math.floor((k+1)*L));return hex([0,1,2].map(j=>Math.round(s.reduce((a,q)=>a+q[j],0)/s.length)))});bars()}catch(e){}}
+function resize(){const n=+$('nc').value,old=colors.slice();colors=[];for(let i=0;i<n;i++){if(old[i])colors.push(old[i]);else{const h=colors[i-1],m=[1,3,5].map(k=>{const v=parseInt(h.substr(k,2),16);return Math.round(v+(255-v)*.35)});colors.push(hex(m))}}bars()}
+function render(){
+ const v=k=>F[k].value;
+ $('t-title').textContent=v('title');$('t-code').textContent=v('code');$('t-author').textContent=v('author');
+ $('c1').innerHTML=lines([['RA',v('ra')],['DEC',v('dec')],['Object type:',v('type')],['Constellation',v('con')],['Distance',v('dist')],['Apparent magnitude',v('mag')]]);
+ $('c2').innerHTML=lines([['Telescope',v('tel')],['Mount',v('mount')],['Camera',v('cam')]]);
+ $('c3').innerHTML=lines([['Exposure:',v('exp')],['Observation date',v('date')],['',v('loc')]]);
+ $('poster').className='poster '+$('layout').value+($('deco').value?' deco':'');
+ const im=$('img'),fl=$('fit').value==='fill';$('pw').className='pw'+(fl?' fill':'');
+ im.style.objectPosition=fl?$('px').value+'% '+$('py').value+'%':'50% 50%';
+ im.style.transform=fl?'scale('+$('zoom').value+')':'none';im.style.transformOrigin=$('px').value+'% '+$('py').value+'%';
+ const [pg,r]=$('size').value.split('|');$('poster').style.aspectRatio='1/'+r;
+ let st=$('pst');if(!st){st=document.createElement('style');st.id='pst';document.head.appendChild(st)}
+ st.textContent='@page{size:'+pg+' portrait;margin:0}';
+ const P=$('poster'),pp=$('paper').value.split('|');
+ P.style.setProperty('--pb',pp[0]);P.style.setProperty('--pf',pp[1]);P.style.setProperty('--ft',$('ft').value);P.style.setProperty('--fb',$('fb').value);P.style.setProperty('--t',$('tz').value/100);P.style.setProperty('--u',$('uz').value/100);
+ fit();setTimeout(fit,400);
+}
+document.querySelectorAll('input,select').forEach(e=>e.addEventListener('input',render));
+$('file').addEventListener('change',e=>{
+ const f=e.target.files[0];if(!f)return;imgFile=f;
+ const u=URL.createObjectURL(f),im=$('img');
+ im.onload=()=>{$('pw').style.setProperty('--r',im.naturalWidth/im.naturalHeight);render();pal()};
+ im.src=u;
+});
+function fit(){
+ const p=$('poster'),pw=$('pw'),im=pw.firstElementChild;
+ if(pw.classList.contains('fill')){im.style.width='';return}
+ const r=+getComputedStyle(pw).getPropertyValue('--r')||1.5,cs=getComputedStyle(p),pad=parseFloat(cs.paddingTop),gap=parseFloat(cs.rowGap)||0;
+ const W=p.clientWidth-2*pad,H=p.clientHeight-2*pad;let s=1,w=W;
+ for(let k=0;k<8;k++){
+  p.style.setProperty('--s',s);
+  const o=[...p.querySelectorAll('.head,.bar,.bar2,.cols')].filter(e=>getComputedStyle(e).display!=='none');
+  const av=H-o.reduce((a,e)=>a+e.offsetHeight,0)-gap*o.length;
+  w=Math.min(W,av*r);
+  if(w<W-1||av-W/r<W*.1||s>=1.8)break;
+  s+=.15;
+ }
+ im.style.width=(w/W*100)+'%';
+}
+addEventListener('resize',fit);document.fonts&&document.fonts.ready.then(fit);
+let imgFile=null;
+const rgb=s=>(s.match(/[\d.]+/g)||[0,0,0]).slice(0,3).map(Number);
+const mix=(f,b,a)=>f.map((v,i)=>b[i]+(v-b[i])*a);
+const hx=a=>a.map(v=>(v/255).toFixed(4)).join(' ');
+async function zip(u){if(!self.CompressionStream)return{d:u,f:''};const cs=new CompressionStream('deflate'),w=cs.writable.getWriter();w.write(u);w.close();return{d:new Uint8Array(await new Response(cs.readable).arrayBuffer()),f:'/Filter /FlateDecode '}}
+function rgbOf(c){const id=c.getContext('2d').getImageData(0,0,c.width,c.height).data,n=c.width*c.height,o=new Uint8Array(n*3);for(let i=0,j=0;i<n;i++){o[j++]=id[i*4];o[j++]=id[i*4+1];o[j++]=id[i*4+2]}return o}
+async function cvObj(c){const z=await zip(rgbOf(c));return{w:c.width,h:c.height,dict:'/Subtype /Image /Width '+c.width+' /Height '+c.height+' /ColorSpace /DeviceRGB /BitsPerComponent 8 '+z.f,data:z.d}}
+function jpg(b){if(b[0]!==255||b[1]!==216)return null;let i=2;while(i<b.length-9){if(b[i]!==255){i++;continue}const m=b[i+1];if(m===255){i++;continue}if(m===216||m===1||(m>=208&&m<=215)){i+=2;continue}if(m>=192&&m<=207&&m!==196&&m!==200&&m!==204)return{h:b[i+5]<<8|b[i+6],w:b[i+7]<<8|b[i+8],n:b[i+9]};i+=2+(b[i+2]<<8|b[i+3])}return null}
+async function imgObj(file,im){
+ const b=new Uint8Array(await file.arrayBuffer()),j=jpg(b),W=im.naturalWidth,H=im.naturalHeight;
+ if(j&&j.w===W&&j.h===H&&(j.n===1||j.n===3))return{w:W,h:H,dict:'/Subtype /Image /Width '+W+' /Height '+H+' /ColorSpace /'+(j.n===3?'DeviceRGB':'DeviceGray')+' /BitsPerComponent 8 /Filter /DCTDecode ',data:b};
+ const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');x.fillStyle='#000';x.fillRect(0,0,W,H);x.drawImage(im,0,0);
+ return cvObj(c)}
+function ras(el,k,bg){
+ const r=el.getBoundingClientRect(),c=document.createElement('canvas');c.width=Math.ceil(r.width*k);c.height=Math.ceil(r.height*k);
+ const x=c.getContext('2d');x.fillStyle='rgb('+bg+')';x.fillRect(0,0,c.width,c.height);
+ const tw=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),rg=document.createRange();let n;
+ while(n=tw.nextNode()){if(!n.data.trim())continue;const pe=n.parentElement,cs=getComputedStyle(pe);
+  let op=1;for(let e=pe;e&&e!==el.parentElement;e=e.parentElement)op*=+getComputedStyle(e).opacity;
+  x.globalAlpha=op;x.fillStyle=cs.color;x.font=cs.fontWeight+' '+(parseFloat(cs.fontSize)*k)+'px '+cs.fontFamily;
+  const up=cs.textTransform==='uppercase';
+  for(let i=0;i<n.data.length;i++){const ch=n.data[i];if(!ch.trim())continue;rg.setStart(n,i);rg.setEnd(n,i+1);const q=rg.getClientRects()[0];if(!q)continue;
+   const t=up?ch.toUpperCase():ch,a=x.measureText(t).fontBoundingBoxAscent||parseFloat(cs.fontSize)*k*.8;
+   x.fillText(t,(q.left-r.left)*k,(q.top-r.top)*k+a)}}
+ return c}
+async function exportPDF(){
+ const st=$('dlst');let host;
+ try{
+  if(!imgFile){st.textContent='Carica prima una foto.';return}
+  st.textContent='Preparo il PDF…';await document.fonts.ready;
+  const nm=$('size').value.split('|')[0],pts={A4:[595.28,841.89],A3:[841.89,1190.55],A2:[1190.55,1683.78]}[nm]||[1417.32,1984.25];
+  host=document.createElement('div');host.style.cssText='position:fixed;left:-20000px;top:0;width:1400px';
+  const cp=$('poster').cloneNode(true);cp.removeAttribute('id');cp.style.width='1400px';host.appendChild(cp);document.body.appendChild(host);
+  const P=cp.getBoundingClientRect(),W=P.width,H=P.height,sx=pts[0]/W,sy=pts[1]/H,cs=getComputedStyle(cp),bg=rgb(cs.backgroundColor),fg=rgb(cs.color);
+  const rel=e=>{const r=e.getBoundingClientRect();return{x:r.left-P.left,y:r.top-P.top,w:r.width,h:r.height}};
+  const X=v=>(v*sx).toFixed(3),Y=v=>(pts[1]-v*sy).toFixed(3),F=v=>v.toFixed(3);
+  let c='q '+hx(bg)+' rg 0 0 '+pts[0]+' '+pts[1]+' re f Q\n';
+  const io=await imgObj(imgFile,$('img')),imgs=[io],R=rel(cp.querySelector('.pimg'));
+  const fl=$('fit').value==='fill',z=fl?+$('zoom').value:1,ox=fl?$('px').value/100:.5,oy=fl?$('py').value/100:.5,cv=Math.max(R.w/io.w,R.h/io.h);
+  let dw=io.w*cv,dh=io.h*cv,dx=(R.w-dw)*ox,dy=(R.h-dh)*oy;const Ox=ox*R.w,Oy=oy*R.h;dx=Ox+(dx-Ox)*z;dy=Oy+(dy-Oy)*z;dw*=z;dh*=z;
+  c+='q '+X(R.x)+' '+Y(R.y+R.h)+' '+F(R.w*sx)+' '+F(R.h*sy)+' re W n '+F(dw*sx)+' 0 0 '+F(dh*sy)+' '+X(R.x+dx)+' '+Y(R.y+dy+dh)+' cm /I0 Do Q\n';
+  cp.querySelectorAll('.bar,.bar2').forEach(b=>{if(getComputedStyle(b).display==='none')return;b.querySelectorAll('i').forEach(i=>{const r=rel(i);c+='q '+hx(rgb(getComputedStyle(i).backgroundColor))+' rg '+X(r.x)+' '+Y(r.y+r.h)+' '+F(r.w*sx)+' '+F(r.h*sy)+' re f Q\n'})});
+  const k=sx*300/72;
+  for(const s of['.head','.cols']){const e=cp.querySelector(s),r=rel(e);imgs.push(await cvObj(ras(e,k,bg)));c+='q '+F(r.w*sx)+' 0 0 '+F(r.h*sy)+' '+X(r.x)+' '+Y(r.y+r.h)+' cm /I'+(imgs.length-1)+' Do Q\n'}
+  if(cp.classList.contains('deco')){
+   cp.querySelectorAll('.cols>div').forEach(d=>{const r=rel(d),bw=parseFloat(getComputedStyle(d).borderTopWidth);c+='q '+hx(mix(fg,bg,.85))+' rg '+X(r.x)+' '+Y(r.y+bw)+' '+F(r.w*sx)+' '+F(bw*sy)+' re f Q\n'});
+   const ins=.03*W,bw=.0015*W;c+='q '+hx(mix(fg,bg,.55))+' RG '+F(bw*sx)+' w '+X(ins+bw/2)+' '+Y(H-ins-bw/2)+' '+F((W-2*ins-bw)*sx)+' '+F((H-2*ins-bw)*sy)+' re S Q\n'}
+  const enc=new TextEncoder(),parts=[],xr=[];let off=0;
+  const put=b=>{if(typeof b==='string')b=enc.encode(b);parts.push(b);off+=b.length};
+  const ob=(n,s,d)=>{xr[n]=off;put(n+' 0 obj\n'+s);if(d){put(d);put('\nendstream\nendobj\n')}else put('endobj\n')};
+  put('%PDF-1.4\n');
+  ob(1,'<< /Type /Catalog /Pages 2 0 R >>\n');ob(2,'<< /Type /Pages /Kids [3 0 R] /Count 1 >>\n');
+  ob(3,'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '+pts[0]+' '+pts[1]+'] /Resources << /XObject << '+imgs.map((_,i)=>'/I'+i+' '+(5+i)+' 0 R').join(' ')+' >> >> /Contents 4 0 R >>\n');
+  const cb=enc.encode(c);ob(4,'<< /Length '+cb.length+' >>\nstream\n',cb);
+  imgs.forEach((o,i)=>ob(5+i,'<< /Type /XObject '+o.dict+'/Length '+o.data.length+' >>\nstream\n',o.data));
+  const n=5+imgs.length,xo=off;
+  put('xref\n0 '+n+'\n0000000000 65535 f \n'+xr.slice(1).map(v=>String(v).padStart(10,'0')+' 00000 n \n').join('')+'trailer\n<< /Size '+n+' /Root 1 0 R >>\nstartxref\n'+xo+'\n%%EOF');
+  const name=($('t-title').textContent||'poster').trim().replace(/[^A-Za-z0-9]+/g,'-').replace(/^-|-$/g,'')||'poster';
+  showPdf(new Blob(parts,{type:'application/pdf'}),'poster-'+name+'-'+nm.replace(/\s/g,'')+'.pdf');
+ }catch(err){st.textContent=err&&err.code==='declined'?'Download annullato.':'Non sono riuscito a creare il PDF ('+((err&&(err.message||err.code))||'errore')+').'}
+ finally{if(host)host.remove()}
+}
+$('dl').onclick=exportPDF;
+$('auto').onclick=pal;$('nc').onchange=resize;
+bars();render();
+let lastPdf=null;
+function showPdf(b,n){const s=$('dlst');s.textContent='';const a=document.createElement('button');a.type='button';a.className='btn';a.textContent='Salva / Condividi il PDF ('+(b.size/1048576).toFixed(1)+' MB)';
+ a.onclick=async()=>{const f=new File([b],n,{type:'application/pdf'});
+  try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});return}}catch(e){if(e&&e.name==='AbortError')return}
+  const u=URL.createObjectURL(b),l=document.createElement('a');l.href=u;l.download=n;document.body.appendChild(l);l.click();l.remove()};
+ s.appendChild(a)}
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+</script>
+</body>
+</html>
