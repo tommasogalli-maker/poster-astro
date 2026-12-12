@@ -33,7 +33,7 @@ input[type=range]{width:100%}
 .file input{display:none}
 .hint{font-size:12px;opacity:.75;margin:8px 0 0}
 .stage{background:#888;padding:12px;border-radius:12px}
-.poster{container-type:inline-size;width:100%;aspect-ratio:1/1.414;background:var(--pb,#f2f1f7);color:var(--pf,#1b1b22);position:relative;font-family:var(--fb,Archivo,sans-serif);display:flex;flex-direction:column;padding:7cqw;gap:3cqw;box-shadow:0 4px 20px #0005;print-color-adjust:exact;-webkit-print-color-adjust:exact;overflow:hidden}
+.pc{container-type:inline-size;width:100%}.poster{width:100%;aspect-ratio:1/1.414;background:var(--pb,#f2f1f7);color:var(--pf,#1b1b22);position:relative;font-family:var(--fb,Archivo,sans-serif);display:flex;flex-direction:column;padding:7cqw;gap:3cqw;box-shadow:0 4px 20px #0005;print-color-adjust:exact;-webkit-print-color-adjust:exact;overflow:hidden}
 .btn{width:100%;padding:9px;margin-top:2px;border:1px solid var(--ac);border-radius:8px;background:none;color:var(--ac);font:inherit;font-weight:800}
 .pw{flex:none;display:flex;justify-content:center}
 .pimg{overflow:hidden;background:#0b0d1a;position:relative;width:100%;aspect-ratio:var(--r,1.5)}
@@ -110,14 +110,14 @@ input[type=range]{width:100%}
  </div>
  <div class="ctl card"><button type="button" class="btn" id="dl" style="font-size:16px;padding:12px">Scarica PDF per la stampa</button><p class="hint" id="dlst">Foto alla risoluzione originale, testi a 300 dpi. Poi tocca “Salva / Condividi” per salvarlo in File o stamparlo.</p></div>
  <div class="stage">
-  <div class="poster" id="poster">
+  <div class="pc"><div class="poster" id="poster">
    <div class="pw" id="pw"><div class="pimg"><img id="img" alt=""></div></div>
    <div class="meta">
     <div class="head"><h1 class="title" id="t-title"></h1><div class="code"><span id="t-code"></span><small id="t-author"></small></div></div>
     <div class="bar" id="bar"></div><div class="bar2" id="bar2"></div>
     <div class="cols"><div id="c1"></div><div id="c2"></div><div id="c3"></div></div>
    </div>
-  </div>
+  </div></div>
  </div>
 </div>
 <script>
@@ -204,7 +204,7 @@ async function exportPDF(){
   if(!imgFile){st.textContent='Carica prima una foto.';return}
   st.textContent='Preparo il PDF…';await document.fonts.ready;
   const nm=$('size').value.split('|')[0],pts={A4:[595.28,841.89],A3:[841.89,1190.55],A2:[1190.55,1683.78]}[nm]||[1417.32,1984.25];
-  host=document.createElement('div');host.style.cssText='position:fixed;left:-20000px;top:0;width:1400px';
+  host=document.createElement('div');host.style.cssText='position:fixed;left:-20000px;top:0;width:1400px;container-type:inline-size';
   const cp=$('poster').cloneNode(true);cp.removeAttribute('id');cp.style.width='1400px';host.appendChild(cp);document.body.appendChild(host);
   const P=cp.getBoundingClientRect(),W=P.width,H=P.height,sx=pts[0]/W,sy=pts[1]/H,cs=getComputedStyle(cp),bg=rgb(cs.backgroundColor),fg=rgb(cs.color);
   const rel=e=>{const r=e.getBoundingClientRect();return{x:r.left-P.left,y:r.top-P.top,w:r.width,h:r.height}};
